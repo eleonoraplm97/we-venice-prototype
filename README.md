@@ -80,7 +80,9 @@ npm run dev
 ### Credits
 
 **Eleonora Palma** — design, research and prototype
+
 Supervisor: **Luciano Walter Galimberti** · Co-supervisor: **Valentina Fisichella**
+
 Politecnico di Milano, School of Design — MSc in Communication Design, A.Y. 2025/2026
 
 © 2026 Eleonora Palma. All rights reserved. Developed for academic purposes as part of a master’s thesis.
@@ -155,7 +157,9 @@ La struttura delle cartelle è descritta nella tabella della sezione inglese.
 ### Crediti
 
 **Eleonora Palma** — progetto, ricerca e prototipo
+
 Relatore: **Luciano Walter Galimberti** · Correlatrice: **Valentina Fisichella**
+
 Politecnico di Milano, Scuola del Design — Laurea Magistrale in Design della Comunicazione, A.A. 2025/2026
 
 © 2026 Eleonora Palma. Tutti i diritti riservati. Sviluppato a fini accademici nell’ambito di una tesi di laurea magistrale.
