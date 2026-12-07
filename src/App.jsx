@@ -53,29 +53,87 @@ function Phone() {
   )
 }
 
+// Elenco delle schermate nel pannello laterale (ordine e nomi in inglese scelti dall'autrice).
+// Le varianti duplicate (609:5435, 609:5512) restano raggiungibili dal prototipo ma non sono elencate.
+const PANEL = [
+  ['Access', [
+    ['609:947', 'Splash page'],
+    ['609:988', 'Log-in (select profile)'],
+    ['609:5592', 'Log-in (select language)'],
+    ['609:1121', 'Log-in – Residents'],
+    ['609:1053', 'Log-in – Visitors'],
+    ['609:1189', 'Log-in – Visitors (new account)'],
+  ]],
+  ['Residents', [
+    ['609:1511', 'Dashboard – empty'],
+    ['609:3487', 'Dashboard – with content'],
+    ['609:1788', 'Dashboard – add new content'],
+    ['609:2898', 'Dashboard – content submitted'],
+    ['609:6112', 'Dashboard – editorial content'],
+    ['609:6228', 'Dashboard – editorial content (audio)'],
+    ['625:6466', 'My business – listing'],
+    ['609:1567', 'My business – add new business'],
+    ['609:2937', 'My business – request sent'],
+    ['609:3597', 'My business – under review'],
+    ['609:4130', 'My business – published'],
+    ['609:5661', 'My business – edit'],
+    ['609:1397', 'Messages – listing'],
+    ['611:140', 'Messages – chat with Destiny'],
+    ['611:433', 'Messages – chat with Jeff'],
+    ['609:1650', 'Messages – chat with Marco'],
+    ['611:2', 'Messages – chat with Sofia'],
+    ['611:278', 'Messages – chat with We Venice Team'],
+    ['609:1299', 'Account settings'],
+  ]],
+  ['Visitors', [
+    ['609:2391', 'Map – home'],
+    ['609:3264', 'Map – filters'],
+    ['609:3716', 'Map – route'],
+    ['609:4221', 'Map – route (start)'],
+    ['609:4662', 'Navigation – nearby content'],
+    ['609:5058', 'Navigation – audio playing'],
+    ['609:3636', 'Content – audio playing'],
+    ['609:2084', 'Explore – listing'],
+    ['609:3119', 'Place – Venezia Stampa'],
+    ['612:2', 'Place – Abbazia di San Giorgio Maggiore'],
+    ['612:147', 'Place – Artigianato del Merletto “Da Rita”'],
+    ['612:292', 'Place – Associazione culturale Spiazzi'],
+    ['609:1962', 'Favourites – listing'],
+    ['609:3410', 'Favourites – content'],
+    ['609:1868', 'Messages – listing'],
+    ['609:2976', 'Messages – chat'],
+    ['609:2804', 'Useful information'],
+    ['609:4586', 'Report a problem'],
+    ['609:2700', 'Account settings'],
+  ]],
+]
+
 function DemoPanel() {
   const { current, go } = useNav()
   const { state, reset } = useStore()
-  const [open, setOpen] = useState(true)
-  if (!open) return <button className="demo-toggle pill" onClick={() => setOpen(true)}>☰ Schermate</button>
-  const groups = {}
-  Object.values(SCREENS).forEach((m) => { (groups[m.group || 'Altro'] ||= []).push(m) })
+  const [open, setOpen] = useState(false) // su desktop il pannello parte chiuso
+  if (!open) return <button className="demo-toggle pill" onClick={() => setOpen(true)}>☰ Screens</button>
+  const user = state.user
+    ? `${state.user.name} (${state.role === 'resident' ? 'resident' : 'visitor'})`
+    : 'Destiny (visitor)'
   return (
     <aside className="demo-panel">
       <h1>We Venice</h1>
-      <p style={{ color: 'var(--grey)', fontWeight: 300 }}>Prototipo navigabile — tesi di laurea</p>
+      <p style={{ color: 'var(--grey)', fontWeight: 300 }}>
+        Prototype app – Master’s thesis<br />Politecnico di Milano<br />Communication Design
+      </p>
       <div className="row">
-        <button className="pill" onClick={() => { reset(); go(START_SCREEN) }}>↺ Ricomincia</button>
-        <button className="pill" onClick={() => setOpen(false)}>Nascondi</button>
+        <button className="pill" onClick={() => { reset(); go(START_SCREEN) }}>↺ restart</button>
+        <button className="pill" onClick={() => setOpen(false)}>Hide</button>
       </div>
       <p style={{ marginTop: 10, color: 'var(--grey)', fontWeight: 300 }}>
-        Utente: {state.user ? `${state.user.name} (${state.role === 'resident' ? 'residente' : 'visitatore'})` : 'non connesso'} · Lingua: {state.lang}
+        Standard user: {user} · Language: {state.lang}
       </p>
-      {[...GROUP_ORDER, ...Object.keys(groups).filter((g) => !GROUP_ORDER.includes(g))].filter((g) => groups[g]).map((g) => (
+      {PANEL.map(([g, items]) => (
         <div key={g}>
           <h2>{g}</h2>
-          {groups[g].map((m) => (
-            <button key={m.id} className={`link ${m.id === current ? 'active' : ''}`} onClick={() => go(m.id)}>{m.title}</button>
+          {items.filter(([id]) => SCREENS[id]).map(([id, label]) => (
+            <button key={id} className={`link ${id === current ? 'active' : ''}`} onClick={() => go(id)}>{label}</button>
           ))}
         </div>
       ))}
