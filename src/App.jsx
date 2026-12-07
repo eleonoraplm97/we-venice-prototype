@@ -103,6 +103,15 @@ function Phone() {
 
   useEffect(() => { if (!SCREENS[current]) replace(START_SCREEN) }, [current, replace])
 
+  // Statistiche (GoatCounter): conta ogni schermata aperta come "pagina" a sé, con il nome del pannello laterale.
+  // La prima visita al sito viene già contata dallo script in index.html.
+  useEffect(() => {
+    const label = PANEL_LABELS[current] || SCREENS[current]?.title || current
+    const send = () => window.goatcounter?.count?.({ path: `screen/${current.replace(':', '-')}`, title: label, event: true })
+    if (window.goatcounter?.count) send()
+    else { const t = setTimeout(send, 1500); return () => clearTimeout(t) } // lo script potrebbe non essere ancora caricato
+  }, [current])
+
   const Screen = SCREENS[current]?.default
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const enterClass = React.useMemo(() => (transition.take() === 'none' ? '' : 'screen-enter'), [current])
@@ -174,6 +183,8 @@ const PANEL = [
     ['609:2700', 'Account settings'],
   ]],
 ]
+
+const PANEL_LABELS = Object.fromEntries(PANEL.flatMap(([g, items]) => items.map(([id, label]) => [id, `${g} · ${label}`])))
 
 function DemoPanel() {
   const { current, go } = useNav()

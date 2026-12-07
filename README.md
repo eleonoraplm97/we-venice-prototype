@@ -60,6 +60,7 @@ As set out in the thesis (7.3 *Future developments*), the next steps would be in
 - Built with **React** and **Vite**, starting from the Figma file of the project: each screen corresponds to a Figma frame and the links between screens follow the Figma prototype.
 - The **design system** (colours, typography and component states: buttons, text fields, toggles, chips, badges, sliders) is reproduced in `src/styles/ds.css`. Visitors use the blue theme, residents the orange one.
 - Typeface: Stack Sans Headline. Images and icons are exported from the Figma file (`public/assets/`).
+- Anonymous visit statistics with **GoatCounter** (no cookies, no personal data), to see how many people try the prototype and which screens they open.
 - Published with **GitHub Pages**: every push to `main` rebuilds and updates the site (`.github/workflows/deploy.yml`). The app can be installed on the Home screen (web app manifest).
 
 To run it locally (requires [Node.js](https://nodejs.org) 20 or later):
@@ -143,6 +144,7 @@ Come indicato nella tesi (7.3 *Sviluppi futuri*), i passi successivi sarebbero l
 - Realizzato con **React** e **Vite** a partire dal file Figma del progetto: ogni schermata corrisponde a un frame Figma e i collegamenti tra schermate seguono il prototipo Figma.
 - Il **design system** (colori, tipografia e stati dei componenti: pulsanti, campi di testo, toggle, chip, badge, slider) è riprodotto in `src/styles/ds.css`. I visitatori usano il tema blu, i residenti quello arancione.
 - Carattere tipografico: Stack Sans Headline. Immagini e icone sono esportate dal file Figma (`public/assets/`).
+- Statistiche anonime delle visite con **GoatCounter** (nessun cookie, nessun dato personale), per sapere quante persone provano il prototipo e quali schermate aprono.
 - Pubblicato con **GitHub Pages**: ogni push sul branch `main` ricostruisce e aggiorna il sito (`.github/workflows/deploy.yml`). L’app è installabile sulla schermata Home (web app manifest).
 
 Per avviarlo sul proprio computer (serve [Node.js](https://nodejs.org) 20 o successivo):
