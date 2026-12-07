@@ -48,7 +48,7 @@ function InstallHint() {
   return (
     <div className="install-hint" role="dialog" aria-modal="true" aria-labelledby="install-title">
       <div className="install-card">
-        <img src={`${import.meta.env.BASE_URL}icons/icon-192.png`} alt="" className="install-icon" />
+        <img src={`${import.meta.env.BASE_URL}icons/icon-192-v2.png`} alt="" className="install-icon" />
         <h2 id="install-title">Use We Venice<br />as a real app</h2>
         <p className="install-lead">Add it to your Home screen: it opens full screen, without the browser bars — just like an installed app.</p>
         <ol className="install-steps">
