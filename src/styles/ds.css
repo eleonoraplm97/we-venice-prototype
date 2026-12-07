@@ -1,0 +1,110 @@
+/*
+  Classi del Design System (pagina Figma "Design System", frame DS_visitors e DS_residents).
+  Aggiungere a un elemento la classe base + il tema:
+    .t-v  = tema visitatori (blu #0B698B)
+    .t-r  = tema residenti (arancio #F17B13)
+  Gli stati (click, focus, compilato, errore, disabilitato) sono gestiti qui,
+  così ogni schermata eredita gli stessi comportamenti.
+*/
+.t-v { --c: var(--visitor); --c-press: var(--visitor-press); --c-tint: var(--visitor-tint); --c-line: var(--visitor-line); --c-soft: rgba(11,105,139,0.15); }
+.t-r { --c: var(--resident); --c-press: var(--resident-press); --c-tint: var(--resident-tint); --c-line: var(--resident-line); --c-soft: rgba(241,123,19,0.15); }
+
+/* ---------- Primary button (bttn_1) ---------- */
+.ds-btn-primary {
+  display: flex; align-items: center; justify-content: center; gap: 13px;
+  height: 50.36px; border-radius: 14.92px;
+  background: var(--c); border: 0.933px solid var(--c);
+  color: #fff; font-family: var(--font); font-weight: 500; font-size: 14.92px; line-height: 20.98px;
+  cursor: pointer; transition: background .12s, opacity .12s;
+}
+.ds-btn-primary:active, .ds-btn-primary.is-pressed { background: var(--c-press); }
+.ds-btn-primary:disabled, .ds-btn-primary.is-disabled { opacity: .4; cursor: not-allowed; }
+
+/* ---------- Secondary button (Frame 22/23/24) ---------- */
+.ds-btn-secondary {
+  display: flex; align-items: center; justify-content: center; gap: 13px;
+  height: 50.36px; border-radius: 14.92px;
+  background: #fff; border: 0.933px solid var(--c);
+  color: var(--c); font-family: var(--font); font-weight: 500; font-size: 14.92px; line-height: 20.98px;
+  cursor: pointer; transition: background .12s;
+}
+.ds-btn-secondary:active, .ds-btn-secondary.is-pressed { background: var(--c-soft); border-width: 1.4px; }
+.ds-btn-secondary:disabled, .ds-btn-secondary.is-disabled { opacity: .4; cursor: not-allowed; }
+
+/* ---------- Tertiary button (bttn_3: freccia + testo) ---------- */
+.ds-btn-tertiary {
+  display: inline-flex; align-items: center; gap: 10px;
+  color: var(--c); font-family: var(--font); font-weight: 300; font-size: 14px; line-height: 1.3; letter-spacing: .2px;
+  cursor: pointer;
+}
+.ds-btn-tertiary:hover, .ds-btn-tertiary:active { font-weight: 500; text-decoration: underline; }
+.ds-btn-tertiary:disabled { opacity: .4; }
+
+/* ---------- Text field ---------- */
+.ds-field {
+  display: block; width: 100%;
+  min-height: 48.7px; border-radius: 14.92px;
+  background: var(--c-tint); border: 0.933px solid var(--c-line);
+  padding: 14.92px; outline: none;
+  font-family: var(--font); font-weight: 300; font-size: 13.06px; line-height: 1.3; letter-spacing: .19px; color: var(--ink-2);
+  transition: border-color .12s;
+}
+.ds-field::placeholder { color: rgba(13, 38, 38, 0.5); }
+.ds-field:focus { border: 1.4px solid var(--c); padding: 14.45px; caret-color: var(--c); }
+.ds-field.is-error { background: var(--error-tint); border-color: var(--error-line); color: var(--error); }
+textarea.ds-field { resize: none; }
+.ds-field-error { margin-top: 6px; margin-left: 4.66px; color: var(--error); font-weight: 300; font-size: 11.19px; }
+
+/* ---------- Search bar ---------- */
+.ds-search {
+  display: flex; align-items: center; gap: 11.19px;
+  border-radius: 27.04px; padding: 11.19px 14.92px;
+  background: rgba(255,255,255,0.96); border: 0.933px solid rgba(11,105,139,0.45);
+}
+.ds-search:focus-within { border: 1.4px solid var(--visitor); }
+.ds-search input {
+  flex: 1; min-width: 0; border: 0; outline: 0; background: transparent;
+  font-weight: 200; font-size: 14.92px; line-height: 1.4; color: var(--ink-2); caret-color: var(--visitor);
+}
+.ds-search input::placeholder { color: rgba(13,38,38,0.5); }
+
+/* ---------- Toggle switch ---------- */
+.ds-toggle {
+  position: relative; width: 48px; height: 28px; border-radius: 14px; flex: none;
+  background: #d9d9d9; cursor: pointer; transition: background .15s;
+}
+.ds-toggle::after {
+  content: ''; position: absolute; top: 4px; left: 4px; width: 20px; height: 20px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.2); transition: left .15s;
+}
+.ds-toggle.is-on { background: var(--c); }
+.ds-toggle.is-on::after { left: 24px; }
+
+/* ---------- Status indicator ---------- */
+.ds-badge { display: inline-flex; padding: 4px 10px; border-radius: 24px; font-weight: 300; font-size: 14px; line-height: normal; white-space: nowrap; }
+.ds-badge.ok { background: var(--ok-tint); color: var(--ok); }            /* Open / Published */
+.ds-badge.ko { background: var(--error-tint); color: #c42323; }          /* Closed / Rejected */
+.ds-badge.wait { background: rgba(241,123,19,0.2); color: var(--resident); } /* Under maintenance / Under review */
+
+/* ---------- Filter chip ---------- */
+.ds-chip {
+  display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 8px 14px; border-radius: 999px;
+  background: rgba(255,255,255,0.94); border: 0.654px solid rgba(11,105,139,0.3);
+  font-weight: 300; font-size: 14px; color: var(--ink-2); cursor: pointer; white-space: nowrap;
+}
+.ds-chip:hover { background: rgba(11,105,139,0.15); border-color: var(--visitor); }
+.ds-chip.is-selected { background: var(--visitor); border-color: rgba(11,105,139,0.2); color: #fff; }
+.ds-chip.is-selected img { filter: brightness(0) invert(1); }
+
+/* ---------- Slider ---------- */
+.ds-slider { -webkit-appearance: none; appearance: none; width: 240px; height: 16px; background: transparent; cursor: pointer; }
+.ds-slider::-webkit-slider-runnable-track { height: 2px; border-radius: 2px; background: linear-gradient(to right, var(--visitor) var(--p, 30%), #e6e6e6 var(--p, 30%)); }
+.ds-slider::-moz-range-track { height: 2px; background: #e6e6e6; }
+.ds-slider::-moz-range-progress { height: 2px; background: var(--visitor); }
+.ds-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 8px; height: 8px; margin-top: -3px; border-radius: 50%; background: var(--visitor); transition: transform .1s; }
+.ds-slider:active::-webkit-slider-thumb { transform: scale(1.6); }
+.ds-slider::-moz-range-thumb { width: 8px; height: 8px; border: 0; border-radius: 50%; background: var(--visitor); }
+
+/* ---------- feedback generico per hotspot cliccabili ---------- */
+.tap { cursor: pointer; transition: opacity .1s, transform .1s; }
+.tap:active { opacity: .7; }

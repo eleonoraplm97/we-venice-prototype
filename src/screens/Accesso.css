@@ -1,0 +1,76 @@
+/* Stili condivisi dalle schermate del gruppo "Accesso" (log-in visitatori/residenti, scelta lingua).
+   Estendono le classi del DS (ds-field, ds-btn-*) con le misure esatte dei frame Figma. */
+
+/* ---------- etichetta campo (stile "label") ---------- */
+.acc-label-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; width: 100%; }
+.acc-label {
+  font-weight: 500; font-size: 12px; line-height: 15px; letter-spacing: 0.5px; text-transform: uppercase;
+  color: var(--c);
+}
+.t-r .acc-label, .acc-label.t-r { font-size: 13px; }
+/* messaggio di errore del DS, mostrato sulla riga dell'etichetta per non spostare il layout */
+.acc-label-row .ds-field-error { margin: 0; line-height: 15px; white-space: nowrap; }
+
+/* ---------- campo di testo (Container 16px radius, padding 16) ---------- */
+.ds-field.acc-field {
+  height: 52.2px; min-height: 0; border-radius: 16px; padding: 16px;
+  border-width: 1px;
+  font-weight: 300; font-size: 14px; line-height: 1.3; letter-spacing: 0.2px; color: var(--ink);
+}
+.ds-field.acc-field:focus { border-width: 1.4px; padding: 15.6px; }
+.ds-field.acc-field::placeholder { color: rgba(5, 29, 33, 0.45); }
+/* password: puntini a 33px / interlinea 16px come nel design */
+.ds-field.acc-field[type='password'] { height: 50px; font-size: 33px; line-height: 16px; letter-spacing: 1px; }
+.ds-field.acc-field[type='password']::placeholder { color: rgba(5, 29, 33, 0.35); }
+
+/* variante residenti: sfondo crema rgba(248,207,170,0.15), testo 13/16 */
+.ds-field.acc-field.t-r { height: 50px; font-size: 13px; line-height: 16px; letter-spacing: 0; }
+.ds-field.acc-field.t-r:not(.is-error) { background: rgba(248, 207, 170, 0.15); }
+.ds-field.acc-field.t-r[type='password'] { font-size: 33px; letter-spacing: 1px; }
+
+/* select "Type of visit" con freccia del design */
+.acc-select-wrap { position: relative; width: 100%; }
+select.ds-field.acc-field { appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 44px; }
+.acc-select-wrap .acc-chevron {
+  position: absolute; right: 16px; top: 50%; width: 12px; height: 6px; margin-top: -3px; pointer-events: none;
+}
+
+/* ---------- bottoni 54px del design ---------- */
+.ds-btn-primary.acc-btn, .ds-btn-secondary.acc-btn {
+  height: 54px; border-radius: 16px; border-width: 1px; gap: 14px;
+  font-weight: 600; font-size: 16px; line-height: 22.5px; white-space: nowrap;
+}
+.ds-btn-primary.acc-btn.t-v { box-shadow: 0 4px 10px rgba(11, 105, 139, 0.3); }
+.ds-btn-primary.acc-btn.t-r { box-shadow: 0 4px 10px rgba(210, 114, 29, 0.3); }
+
+/* ---------- freccia "back" dei bttn_3 (linea 10px ruotata di 180°) ---------- */
+.acc-arrow { position: relative; width: 10px; height: 0; flex: none; transform: rotate(180deg); }
+.acc-arrow img { position: absolute; top: -3.68px; bottom: -3.68px; left: -0.5px; right: -0.5px; width: 11px; height: 7.36px; max-width: none; }
+
+/* ---------- scelta lingua ---------- */
+.acc-lang {
+  display: flex; align-items: center; gap: 20.8px; width: 100%;
+  padding: 8px 15px; border: 1px solid #b1b1b1; border-radius: 44.229px; overflow: hidden;
+  background: #fff; text-align: left; transition: background .12s, border-color .12s;
+}
+.acc-lang:hover { background: #f6f6f6; }
+.acc-lang.is-selected { border-color: #1d1d1d; background: #f2f2f2; }
+.acc-lang.is-selected span { font-weight: 500; }
+.acc-flag { position: relative; width: 28.749px; height: 28.749px; flex: none; }
+.acc-flag > div {
+  position: absolute; overflow: hidden;
+  mask-repeat: no-repeat; -webkit-mask-repeat: no-repeat;
+  mask-size: 28.749px 28.749px; -webkit-mask-size: 28.749px 28.749px;
+}
+.acc-flag img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+
+.acc-confirm {
+  position: absolute; left: 77px; top: 572px; width: 248px; height: 55px;
+  display: flex; align-items: center; justify-content: center;
+  background: #868686; border: 1px solid #8f8f8f; border-radius: 16px;
+  color: #fff; font-weight: 600; font-size: 16px; line-height: 22.5px; white-space: nowrap;
+  transition: background .12s;
+}
+.acc-confirm:not(:disabled) { background: #1d1d1d; border-color: #1d1d1d; }
+.acc-confirm:not(:disabled):active { background: #3a3a3a; }
+.acc-confirm:disabled { cursor: not-allowed; }

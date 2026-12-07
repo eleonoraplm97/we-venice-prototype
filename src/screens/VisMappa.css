@@ -1,0 +1,102 @@
+/* Gruppo "Visitatori — mappa": piccole estensioni delle classi DS */
+
+/* Toggle delle card filtri (44×26, pomello 18 px come nel design) */
+.vm-toggle.ds-toggle { display: block; flex: none; width: 43.998px; height: 25.992px; border-radius: 999px; background: rgba(156,211,216,0.2); }
+.vm-toggle.ds-toggle::after { top: 4.18px; left: 4px; width: 17.996px; height: 17.996px; box-shadow: 0 1px 4px rgba(0,0,0,0.18); }
+.vm-toggle.ds-toggle.is-on { background: #0b698b; }
+.vm-toggle.ds-toggle.is-on::after { left: 22px; }
+
+/* Chip categoria sulla mappa (ds-chip con misure del design) */
+.vm-chip.ds-chip {
+  height: 34px; padding: 8px 14px; gap: 6px; flex: none;
+  background: rgba(255,255,255,0.94); border: 0.654px solid rgba(11,105,139,0.2);
+  box-shadow: 0 1px 10px rgba(0,0,0,0.12); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  font-weight: 300; font-size: 12px; line-height: 1.2; color: #051d21;
+}
+.vm-chip.ds-chip.is-selected {
+  background: #0b698b; border-color: #0b698b; color: #fff; font-weight: 700;
+  box-shadow: none; filter: drop-shadow(0px 2px 5px rgba(11,105,139,0.35));
+}
+
+/* Sotto-categorie (Artisan shops, Rowing clubs, ...) */
+.vm-sub {
+  padding: 6px 12px; border-radius: 23px; white-space: nowrap;
+  background: rgba(11,105,139,0.1); border: 0.654px solid rgba(11,105,139,0.1);
+  font-weight: 300; font-size: 12px; line-height: 1.2; color: #0b698b;
+  transition: background .12s, color .12s;
+}
+.vm-sub:hover { border-color: #0b698b; }
+.vm-sub.is-selected { background: #0b698b; border-color: #0b698b; color: #fff; }
+
+/* Card categoria cliccabile */
+.vm-card { transition: background .15s, border-color .15s; }
+.vm-card > button:active { opacity: .8; }
+
+/* Tab bar: hotspot trasparenti sopra le icone */
+.vm-tab-hot { border-radius: 50%; background: transparent; transition: background .12s; }
+.vm-tab-hot:active { background: rgba(11,105,139,0.08); opacity: 1; }
+
+/* Pin luoghi sulla mappa */
+.vm-pin { transition: transform .12s; }
+.vm-pin:hover, .vm-pin.is-open { transform: scale(1.35); }
+/* Pin dei luoghi per categoria (aggiunti): cerchio bianco con icona della categoria */
+.vm-place {
+  border-radius: 50%; background: #fff; border: 0.654px solid rgba(11,105,139,0.3);
+  box-shadow: 0 1px 6px rgba(0,0,0,0.18);
+}
+.vm-place:hover, .vm-place.is-open { transform: scale(1.15); }
+.vm-place.is-open { border-color: #0b698b; }
+
+/* Pannelli dal basso: il contenitore di scroll lascia passare i tocchi, il pannello li riceve */
+.vm-sheet-scroller { overscroll-behavior: contain; }
+
+/* 609:3716 → 609:4221: transizione lenta (Smart Animate 1.5 s ease-out in Figma) */
+.vm-slow-map { animation: vm-slow-map 1.5s ease-out both; }
+.vm-slow-banner { animation: vm-slow-banner 1.5s ease-out both; }
+.vm-slow-sheet { animation: vm-slow-sheet 1.5s ease-out both; }
+@keyframes vm-slow-map { from { opacity: 0; transform: scale(1.12); } to { opacity: 1; transform: none; } }
+@keyframes vm-slow-banner { from { opacity: 0; transform: translateY(-24px); } to { opacity: 1; transform: none; } }
+@keyframes vm-slow-sheet { from { opacity: 0; transform: translateY(160px); } to { opacity: 1; transform: none; } }
+
+/* Pannello pop-up che sale dal basso (Smart Animate 0.3 s ease-out) */
+.vm-sheet-up { animation: vm-sheet-up .35s ease-out both; }
+@keyframes vm-sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+
+/* 609:4221 → 609:4662: passaggio morbido (mappa in dissolvenza incrociata, pannello che sale lentamente) */
+.vm-fade-in { animation: vm-fade-in .9s ease-in-out both; }
+@keyframes vm-fade-in { from { opacity: 0; } to { opacity: 1; } }
+.vm-sheet-up-smooth { animation: vm-sheet-up-smooth 1.1s cubic-bezier(.22,.61,.36,1) .15s both; }
+@keyframes vm-sheet-up-smooth { from { transform: translateY(100%); opacity: .4; } to { transform: none; opacity: 1; } }
+
+/* Pannelli dal basso: l'intestazione resta fissa in alto mentre il contenuto scorre (non viene più tagliata) */
+.vm-sheet-scroller > div:last-child > :first-child {
+  position: sticky; top: 0; z-index: 3;
+  margin: -12px -20px 0; padding: 12px 20px 8px;
+  background: #fff; border-radius: 32px 32px 0 0;
+}
+
+/* Percorsi animati sulla mappa (609:3716) */
+.vm-route-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: vm-route-draw 2.4s ease-in-out .3s forwards; }
+@keyframes vm-route-draw { to { stroke-dashoffset: 0; } }
+.vm-route-march { animation: vm-route-march 1.2s linear infinite; }
+@keyframes vm-route-march { to { stroke-dashoffset: -8; } }
+.vm-route-march-red { animation: vm-route-march-red 1.2s linear infinite; }
+@keyframes vm-route-march-red { to { stroke-dashoffset: -8.33; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .vm-slow-map, .vm-slow-banner, .vm-slow-sheet, .vm-sheet-up, .vm-sheet-up-smooth, .vm-fade-in, .vm-route-draw { animation-duration: .01s; }
+  .vm-route-march, .vm-route-march-red { animation: none; }
+}
+
+/* Barra di ricerca con input reale (stile del design, focus DS) */
+.vm-search:focus-within { border-color: #0b698b !important; }
+.vm-search input {
+  flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; padding: 0;
+  font-weight: 200; font-size: 16px; line-height: 1.4; color: #051d21; caret-color: #0b698b;
+}
+.vm-search input::placeholder { color: rgba(5,29,33,0.5); }
+
+/* Pulsante "Save for later" */
+.vm-save { transition: background .15s, color .15s; }
+.vm-save.is-on { background: #0b698b !important; color: #fff !important; }
+.vm-save.is-on img { filter: brightness(0) invert(1); }

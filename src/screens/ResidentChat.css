@@ -1,0 +1,37 @@
+/* Stili condivisi: chat e messaggi residenti (gruppo "Residenti — account e messaggi") */
+.rc-input {
+  flex: 1 0 0; min-width: 0; height: 100%;
+  border: 0; outline: 0; background: transparent; padding: 0;
+  font-family: var(--font); font-weight: 200; font-size: 16px; line-height: 1.4; color: #051d21;
+  caret-color: #f17b13;
+}
+.rc-input::placeholder { color: #051d21; opacity: 0.45; }
+.rc-field:focus-within { box-shadow: inset 0 0 0 1px rgba(241, 123, 19, 0.6); }
+
+.rc-key {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  height: 44px; flex: none; border-radius: 10px;
+  background: #fff; border: 1px solid rgba(241, 123, 19, 0.3);
+  color: #f17b13; font-weight: 600; font-size: 16px; line-height: normal; white-space: nowrap;
+  cursor: pointer; user-select: none; transition: background .08s;
+}
+.rc-key:active, .rc-key.is-on { background: rgba(241, 123, 19, 0.15); }
+.rc-key.is-return { background: #f17b13; border: 0; }
+.rc-key.is-return:active { background: var(--resident-press); }
+
+.rc-send { cursor: pointer; transition: background .1s; }
+.rc-send:active { background: var(--resident-press) !important; }
+
+.rc-msg-enter { animation: rcIn .18s ease-out; }
+@keyframes rcIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.rc-search-input {
+  flex: 1 0 0; min-width: 0; border: 0; outline: 0; background: transparent; padding: 0;
+  font-family: var(--font); font-weight: 200; font-size: 16px; line-height: 1.4; color: #051d21;
+  caret-color: #f17b13;
+}
+.rc-search-input::placeholder { color: #838383; }
+.rc-search:focus-within { box-shadow: inset 0 0 0 1px rgba(241, 123, 19, 0.6); }
+
+.rc-row { transition: background .1s; }
+.rc-row:active { background: rgba(248, 207, 170, 0.15) !important; }

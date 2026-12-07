@@ -1,0 +1,32 @@
+/* Stili condivisi: preferiti / messaggi visitatori */
+.vis-report-textarea::placeholder { color: #838383; opacity: 1; }
+
+.vis-msg-search { flex: 1; min-width: 0; height: 19.997px; border: 0; outline: 0; background: transparent; padding: 0;
+  font-weight: 200; font-size: 16px; line-height: 1.4; color: #051d21; caret-color: #0b698b; }
+.vis-msg-search::placeholder { color: rgba(38, 26, 13, 0.5); opacity: 1; }
+.vis-msg-searchbox { border: 1px solid transparent; transition: border-color .12s; }
+.vis-msg-searchbox:focus-within { border-color: #0b698b; }
+
+.vis-chat-input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; padding: 0;
+  font-weight: 300; font-size: 15px; line-height: 1.2; color: #051d21; caret-color: #0b698b; }
+.vis-chat-input::placeholder { color: rgba(5, 29, 33, 0.45); opacity: 1; }
+.vis-chat-field { border: 1px solid transparent; transition: border-color .12s; }
+.vis-chat-field:focus-within { border-color: rgba(11, 105, 139, 0.45); }
+
+.vis-key { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: none;
+  height: 44px; border-radius: 10px; background: #fff; border: 1px solid rgba(11, 105, 139, 0.3);
+  font-weight: 600; font-size: 16px; line-height: normal; color: #0b698b; white-space: nowrap; cursor: pointer;
+  user-select: none; transition: background .08s; }
+.vis-key:active { background: rgba(11, 105, 139, 0.15); }
+.vis-key.is-dark { background: #0b698b; border: 0; }
+.vis-key.is-dark:active { background: #0d4f6b; }
+.vis-key.is-on { background: rgba(11, 105, 139, 0.15); }
+
+.vis-send:disabled { opacity: .4; cursor: default; }
+.vis-bubble-in { animation: vis-bubble-in .18s ease-out; }
+@keyframes vis-bubble-in { from { opacity: 0; transform: translateY(6px); } }
+.vis-typing span { display: inline-block; width: 6px; height: 6px; margin: 0 2px; border-radius: 50%; background: #838383;
+  animation: vis-typing 1s infinite ease-in-out; }
+.vis-typing span:nth-child(2) { animation-delay: .15s; }
+.vis-typing span:nth-child(3) { animation-delay: .3s; }
+@keyframes vis-typing { 0%, 80%, 100% { opacity: .3; } 40% { opacity: 1; } }

@@ -1,0 +1,102 @@
+:root {
+  /* Design tokens dal Design System Figma */
+  --ink: #051d21;            /* testo principale */
+  --ink-2: #0d2626;
+  --grey: #838383;
+  --grey-2: #9d9d9d;
+  --visitor: #0b698b;        /* Dark blue — lato visitatori */
+  --visitor-press: #0d4f6b;
+  --visitor-tint: rgba(11, 105, 139, 0.1);
+  --visitor-line: rgba(11, 105, 139, 0.3);
+  --resident: #f17b13;       /* Tangerine — lato residenti */
+  --resident-press: #b35500;
+  --resident-tint: rgba(241, 123, 19, 0.1);
+  --resident-line: rgba(241, 123, 19, 0.3);
+  --error: #c61a1a;
+  --error-tint: rgba(198, 26, 26, 0.1);
+  --error-line: rgba(198, 26, 26, 0.6);
+  --ok: #33ab2f;
+  --ok-tint: #ccf1bb;
+  --font: 'Stack Sans Headline Variable', 'Stack Sans Headline', system-ui, sans-serif;
+  --font-status: 'Outfit', system-ui, sans-serif;
+  --app-bg: #eef3f4;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; height: 100%; }
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--app-bg);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+p { margin: 0; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+input, textarea, select { font: inherit; color: inherit; }
+img { display: block; }
+[data-click] { cursor: pointer; }
+
+/* ---------- Cornice telefono ---------- */
+.stage {
+  position: fixed; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.phone {
+  position: relative;
+  width: 402px; height: 827px;
+  flex: none;
+  transform-origin: center center;
+  border-radius: 60px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 30px 80px rgba(5, 29, 33, 0.18), 0 0 0 10px #0d1b1e;
+}
+/* ogni schermata occupa esattamente l'artboard 402×827 del frame Figma */
+.screen {
+  position: absolute; inset: 0;
+  width: 402px; height: 827px;
+  overflow: hidden;
+  background: #fff;
+}
+.scroll-y { overflow-y: auto; overflow-x: hidden; scrollbar-width: none; }
+.scroll-y::-webkit-scrollbar { display: none; }
+.scroll-x { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.scroll-x::-webkit-scrollbar { display: none; }
+
+@media (max-width: 520px) {
+  body { background: #fff; }
+  .phone { border-radius: 0; box-shadow: none; transform-origin: top left; }
+  .stage { align-items: flex-start; justify-content: flex-start; }
+}
+
+/* ---------- Pannello demo (solo desktop) ---------- */
+.demo-panel {
+  position: fixed; left: 20px; top: 20px; bottom: 20px; width: 260px;
+  background: #fff; border-radius: 16px; padding: 16px;
+  box-shadow: 0 10px 40px rgba(5, 29, 33, 0.08);
+  font-size: 13px; overflow-y: auto; z-index: 10;
+}
+.demo-panel h1 { font-size: 16px; font-weight: 600; margin: 0 0 4px; }
+.demo-panel h2 { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--grey); margin: 14px 0 6px; }
+.demo-panel button.link { display: block; width: 100%; text-align: left; padding: 5px 8px; border-radius: 8px; font-weight: 300; }
+.demo-panel button.link:hover { background: var(--visitor-tint); }
+.demo-panel button.link.active { background: var(--visitor); color: #fff; }
+.demo-panel .row { display: flex; gap: 6px; margin-top: 10px; }
+.demo-panel .pill { border: 1px solid var(--visitor-line); border-radius: 20px; padding: 5px 10px; font-size: 12px; }
+.demo-toggle { position: fixed; left: 20px; top: 20px; z-index: 11; }
+@media (max-width: 1000px) { .demo-panel, .demo-toggle { display: none; } }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: absolute; left: 50%; bottom: 110px; transform: translateX(-50%);
+  background: rgba(5, 29, 33, 0.92); color: #fff; border-radius: 14px;
+  padding: 10px 16px; font-size: 13px; font-weight: 300; white-space: nowrap;
+  z-index: 100; animation: toast-in .2s ease-out;
+}
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, 8px); } }
+
+/* transizione tra schermate */
+.screen-enter { animation: screen-in .22s ease-out; }
+@keyframes screen-in { from { opacity: 0; } }

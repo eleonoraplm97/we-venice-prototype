@@ -1,0 +1,26 @@
+/* Campi del form "residenti - nuovo contenuto" (609:1788).
+   Base: .ds-field (stati del DS) con l'aspetto del design: fondo pesca, bordo arancio 30%, raggio 16. */
+.ds-field.rnc-field {
+  height: 52px; min-height: 0; padding: 16px; border-radius: 16px;
+  background: rgba(248, 207, 170, 0.15); border: 1px solid rgba(241, 123, 19, 0.3);
+  font-weight: 300; font-size: 14px; line-height: 1.3; letter-spacing: 0.2px; color: #051d21;
+  appearance: none; -webkit-appearance: none;
+}
+.ds-field.rnc-field::placeholder { color: #838383; opacity: 1; }
+.ds-field.rnc-field:focus { border: 1.4px solid var(--resident); padding: 15.6px; }
+.ds-field.rnc-field.is-error { background: var(--error-tint); border-color: var(--error-line); }
+.ds-field.rnc-field.is-error::placeholder { color: var(--error); }
+textarea.ds-field.rnc-field { height: auto; min-height: 70px; display: block; }
+select.ds-field.rnc-field { padding-right: 36px; cursor: pointer; }
+select.ds-field.rnc-field.is-empty { color: #838383; }
+select.ds-field.rnc-field.is-empty.is-error { color: var(--error); }
+.rnc-select { position: relative; width: 100%; }
+.rnc-select .rnc-chev { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+
+.rnc-label {
+  font-weight: 500; font-size: 12px; line-height: 15px; letter-spacing: 0.5px; text-transform: uppercase;
+  color: #f17b13; white-space: nowrap;
+}
+
+.rnc-add { transition: background .12s; }
+.rnc-add:hover, .rnc-add:focus-visible { background: rgba(241, 123, 19, 0.08); border-radius: 16px; outline: none; }
