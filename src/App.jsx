@@ -15,13 +15,6 @@ const STATUS_H = 44 // altezza della barra di stato disegnata nei frame Figma
 const isMobile = () => window.matchMedia('(max-width: 520px), (pointer: coarse) and (max-width: 1024px)').matches
 const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true
 
-// Android/Chrome: il browser offre l'installazione diretta tramite questo evento (lo catturo il prima possibile).
-let installPrompt = null
-const installListeners = new Set()
-if (typeof window !== 'undefined') {
-  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installPrompt = e; installListeners.forEach((f) => f()) })
-}
-
 const ShareIcon = () => (
   <svg width="16" height="20" viewBox="0 0 16 20" fill="none" aria-hidden style={{ verticalAlign: '-3px' }}>
     <path d="M8 1v12M4 5l4-4 4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
@@ -39,65 +32,29 @@ const PlusIcon = () => (
 // per usarla a tutto schermo come un'app vera.
 function InstallHint() {
   const [show, setShow] = useState(() => isMobile() && !isStandalone())
-  const [canPrompt, setCanPrompt] = useState(() => !!installPrompt)
-  const [highlight, setHighlight] = useState(false)
-  useEffect(() => {
-    const f = () => setCanPrompt(true)
-    installListeners.add(f)
-    return () => installListeners.delete(f)
-  }, [])
   if (!show) return null
-
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
-
-  const install = async () => {
-    if (installPrompt) {                       // Android / Chrome: installazione diretta
-      installPrompt.prompt()
-      const { outcome } = await installPrompt.userChoice
-      installPrompt = null
-      setCanPrompt(false)
-      if (outcome === 'accepted') setShow(false)
-      return
-    }
-    if (ios && navigator.share) {              // iPhone: apre il menu Condividi, dove c'è "Aggiungi alla schermata Home"
-      try { await navigator.share({ title: 'We Venice', url: window.location.href.split('#')[0] }) } catch { /* chiuso */ }
-      return
-    }
-    setHighlight(true)                         // altri browser: evidenzio i passaggi da fare a mano
-    setTimeout(() => setHighlight(false), 1600)
-  }
-
-  const steps = canPrompt
+  const steps = ios
     ? [
-        <>Tap <b>Install the app</b> below.</>,
-        <>Confirm with <b>Install</b>.</>,
+        <>Tap the <b>Share</b> icon <ShareIcon /> in the browser bar.</>,
+        <>Scroll the menu and choose <b>Add to Home Screen</b> <PlusIcon />.</>,
+        <>Tap <b>Add</b>, then open <b>We Venice</b> from your Home Screen.</>,
+      ]
+    : [
+        <>Open the browser menu <b>⋮</b> (top right).</>,
+        <>Choose <b>Add to Home screen</b> or <b>Install app</b>.</>,
         <>Open <b>We Venice</b> from your Home screen.</>,
       ]
-    : ios
-      ? [
-          <>Tap <b>Add to Home Screen</b> below, or the <b>Share</b> icon <ShareIcon /> in Safari’s bar.</>,
-          <>Scroll the menu and choose <b>Add to Home Screen</b> <PlusIcon />.</>,
-          <>Tap <b>Add</b>, then open <b>We Venice</b> from your Home Screen.</>,
-        ]
-      : [
-          <>Open the browser menu <b>⋮</b> (top right).</>,
-          <>Choose <b>Add to Home screen</b> or <b>Install app</b>.</>,
-          <>Open <b>We Venice</b> from your Home screen.</>,
-        ]
-
   return (
     <div className="install-hint" role="dialog" aria-modal="true" aria-labelledby="install-title">
       <div className="install-card">
         <img src={`${import.meta.env.BASE_URL}icons/icon-192.png`} alt="" className="install-icon" />
         <h2 id="install-title">Use We Venice<br />as a real app</h2>
         <p className="install-lead">Add it to your Home screen: it opens full screen, without the browser bars — just like an installed app.</p>
-        <ol className={`install-steps ${highlight ? 'is-highlight' : ''}`}>
-          {steps.map((s, i) => <li key={i}><span className="install-num">{i + 1}</span><span>{s}</span></li>)}
+        <ol className="install-steps">
+          {steps.map((st, i) => <li key={i}><span className="install-num">{i + 1}</span><span>{st}</span></li>)}
         </ol>
         <div className="install-actions">
-          <button className="ds-btn-primary t-v" onClick={install}>
-            {canPrompt ? 'Install the app' : ios ? 'Add to Home Screen' : 'Show me how'}
-          </button>
           <button className="ds-btn-secondary t-v" onClick={() => setShow(false)}>Continue in the browser</button>
         </div>
       </div>
