@@ -48,8 +48,9 @@ export default function VisitatoriMappaPopupAudio() {
 
       <DirectionBanner nodeId="609:5361" buttonId="609:5362" />
 
-      <BottomSheetScroller nodeId="609:5383" top={545} height={282}>
-      <div data-node-id="609:5384" style={{ ...sheetStyle, minHeight: 275 + 105, gap: 14, alignItems: 'center' }}>
+      {/* pannello fisso (senza scorrimento) */}
+      <div data-node-id="609:5383" style={{ position: 'absolute', left: 6, top: 545, width: 390, height: 282, overflow: 'hidden', zIndex: 5 }}>
+      <div data-node-id="609:5384" style={{ ...sheetStyle, minHeight: 282, gap: 14, alignItems: 'center' }}>
         <NavSummaryRow ids={{ exit: '609:5395', reroute: '609:5392' }}
           onExit={() => go('609:3716')}
           onReroute={() => go('609:3716')} />
@@ -84,7 +85,7 @@ export default function VisitatoriMappaPopupAudio() {
           </p>
         </div>
       </div>
-      </BottomSheetScroller>
+      </div>
 
       <StatusBar />
       <VisitorTabBar ids={{ root: '609:5408', list: '609:5423', saved: '609:5421', chat: '609:5430', info: '609:5415', account: '609:5419' }} />

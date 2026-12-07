@@ -26,7 +26,7 @@ export default function ResidentiAttivitaNuova() {
   const toast = useToast()
   const [f, setF] = useState(EMPTY)
   const [touched, setTouched] = useState({})
-  const [photos, setPhotos] = useState(['fb945.jpg'])
+  const [photos, setPhotos] = useState([]) // nessuna foto all'inizio: solo il riquadro "+" per aggiungerle
 
   const set = (k) => (e) => setF((s) => ({ ...s, [k]: e.target.value }))
   const blur = (k) => () => setTouched((t) => ({ ...t, [k]: true }))

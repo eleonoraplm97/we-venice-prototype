@@ -45,7 +45,9 @@ export default function VisitatoriMappaPopupContenuto() {
     <div className="screen t-v" data-node-id="609:4662">
       {smooth && <img alt="" src={a('map-609-4221.png')} draggable={false}
         style={{ position: 'absolute', left: 0, top: 0, width: 402, height: 827 }} />}
-      <img alt="" data-node-id="609:4663" src={a('map-609-4662.png')} draggable={false} className={smooth ? 'vm-fade-in' : undefined}
+      {/* mappa 60 px più in basso rispetto al design (richiesta dell'autrice): render esportato da Figma
+          già spostato, senza angoli arrotondati, così in alto si vede la mappa vera */}
+      <img alt="" data-node-id="609:4663" src={a('map-609-4662-down60.png')} draggable={false} className={smooth ? 'vm-map-down' : undefined}
         style={{ position: 'absolute', left: 0, top: 0, width: 402, height: 827 }} />
 
       <DirectionBanner nodeId="609:4965" buttonId="609:4966" />

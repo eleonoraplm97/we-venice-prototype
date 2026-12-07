@@ -22,12 +22,12 @@ const STORY = [
   'As long as it’s there, you’re safe... but if it ever stops working, well, perhaps it’s best to quicken your pace.',
 ]
 
-// Corpo scorrevole: "Legend", galleria, poi `children` (metriche/audio) e testo.
+// Corpo scorrevole: "Folk legend", galleria, poi `children` (metriche/audio) e testo.
 export function EditorialScroll({ nodeId, children }) {
   return (
     <div className="scroll-y" style={{ position: 'absolute', left: 0, top: 140, width: 402, height: 743 - 140 }}>
       <div data-node-id={nodeId} style={{ margin: '0 25px', width: 352, paddingBottom: 40 }}>
-        <p style={{ width: 334, fontWeight: 200, fontSize: 16, lineHeight: 1.4, color: '#838383' }}>Legend</p>
+        <p style={{ width: 334, fontWeight: 200, fontSize: 16, lineHeight: 1.4, color: '#838383' }}>Folk legend</p>
         <div className="scroll-x" style={{ marginTop: 14.6, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', width: 350 }}>
           {PHOTOS.map((p) => (
             <div key={p.file} style={{ position: 'relative', width: p.w, height: 122, borderRadius: 20, overflow: 'hidden', flex: 'none' }}>
@@ -57,5 +57,33 @@ export function EditorialHeader({ closeId, onClose }) {
       <StatusBar />
       <CloseButton nodeId={closeId} onClick={onClose} />
     </>
+  )
+}
+
+// Box "Content metrics" (610:2 / 625:6606): valutazione media e visualizzazioni al mese,
+// presenti sia nella versione "Listen now" sia in quella con l'audio in riproduzione.
+const box = {
+  display: 'flex', alignItems: 'center', justifyContent: 'space-between', overflow: 'hidden',
+  padding: '10px 14px', borderRadius: 12, background: 'rgba(248,207,170,0.15)', height: 47,
+}
+const label = { fontWeight: 400, fontSize: 11, color: '#838383' }
+const value = { fontWeight: 500, fontSize: 20, lineHeight: '16px', color: '#051d21', whiteSpace: 'nowrap' }
+export function ContentMetrics({ nodeId }) {
+  return (
+    <div data-node-id={nodeId} style={{ display: 'flex', gap: 12, alignItems: 'center', width: 352 }}>
+      <div style={{ ...box, flex: '1 0 0', minWidth: 1 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 2, alignItems: 'flex-start' }}>
+          <p style={{ ...label, lineHeight: '15px', whiteSpace: 'nowrap' }}>Average rating</p>
+          <div style={{ position: 'relative', width: 63, height: 10 }}>
+            <img alt="4 stelle su 5" src={a('8f41e.svg')} style={{ position: 'absolute', left: '-0.79%', top: '-5%', width: '101.58%', height: '110%', maxWidth: 'none' }} />
+          </div>
+        </div>
+        <p style={value}>4.2/5</p>
+      </div>
+      <div style={{ ...box, width: 143, flex: 'none' }}>
+        <p style={{ ...label, lineHeight: '13px' }}>Views<br />/ month</p>
+        <p style={value}>54</p>
+      </div>
+    </div>
   )
 }

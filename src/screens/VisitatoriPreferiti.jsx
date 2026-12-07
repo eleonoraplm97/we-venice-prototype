@@ -76,8 +76,8 @@ function PlaceRow({ p, go, onRemove }) {
             <p style={dot}>•</p>
             <p style={meta}>{p.distance}</p>
             <p style={dot}>•</p>
-            <div style={{ background: '#ccf1bb', borderRadius: 24, padding: '0 7px', display: 'flex', alignItems: 'center' }}>
-              <p style={{ ...meta, color: '#33ab2f' }}>Open</p>
+            <div style={{ background: p.status === 'ko' ? 'rgba(198,26,26,0.1)' : '#ccf1bb', borderRadius: 24, padding: '0 7px', display: 'flex', alignItems: 'center' }}>
+              <p style={{ ...meta, color: p.status === 'ko' ? '#c42323' : '#33ab2f' }}>{p.statusText || 'Open'}</p>
             </div>
           </div>
         </div>

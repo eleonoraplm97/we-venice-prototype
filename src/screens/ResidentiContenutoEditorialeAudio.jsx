@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { useNav } from '../lib/nav.jsx'
 import { a } from '../lib/asset.js'
 import { ResTabBarDashboard } from './_resDashboard/shared.jsx'
-import { EditorialHeader, EditorialScroll } from './_resDashboard/editorial.jsx'
+import { EditorialHeader, EditorialScroll, ContentMetrics } from './_resDashboard/editorial.jsx'
 
 export const id = '609:6228'
 export const title = 'Residenti — contenuto editoriale (audio)'
@@ -39,6 +39,7 @@ export default function ResidentiContenutoEditorialeAudio() {
   return (
     <div className="screen t-r" data-node-id="609:6228">
       <EditorialScroll nodeId="609:6229">
+        <ContentMetrics nodeId="625:6606" />
         <div data-node-id="609:6281" style={{ display: 'flex', alignItems: 'center', width: 347 }}>
           <div style={{
             position: 'relative', width: 347, height: 55, flex: 'none', borderRadius: 16,
