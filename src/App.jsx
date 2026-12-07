@@ -11,7 +11,25 @@ export const SCREENS = Object.values(modules)
   .filter((m) => m.id && m.default)
   .reduce((acc, m) => { acc[m.id] = m; return acc }, {})
 
-const GROUP_ORDER = ['Accesso', 'Residenti', 'Visitatori']
+const STATUS_H = 44 // altezza della barra di stato disegnata nei frame Figma
+const isMobile = () => window.matchMedia('(max-width: 520px), (pointer: coarse) and (max-width: 1024px)').matches
+const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true
+
+// Suggerimento (solo telefono, nel browser): aggiungere l'app alla schermata Home per usarla a tutto schermo.
+function InstallHint() {
+  const [show, setShow] = useState(() => isMobile() && !isStandalone())
+  if (!show) return null
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent)
+  return (
+    <div className="install-hint" role="dialog" aria-label="Install the app">
+      <p><strong>Use We Venice as an app</strong></p>
+      <p>{ios
+        ? <>Tap <b>Share</b> <span aria-hidden>⬆︎</span> then <b>Add to Home Screen</b> to open it full screen, without the browser bars.</>
+        : <>Open the browser menu <span aria-hidden>⋮</span> and choose <b>Add to Home screen</b> (or <b>Install app</b>) to open it full screen.</>}</p>
+      <button className="pill" onClick={() => setShow(false)}>Continue in the browser</button>
+    </div>
+  )
+}
 
 function Phone() {
   const { current, replace } = useNav()
@@ -25,11 +43,27 @@ function Phone() {
     showToast.t = setTimeout(() => setToast(null), 2200)
   }, [])
 
+  // Desktop: cornice del telefono centrata. Telefono: l'app occupa tutto lo schermo,
+  // la barra di stato finta (44 px) viene nascosta perché c'è già quella vera del telefono.
+  const [mobile, setMobile] = useState(isMobile)
+  const [offset, setOffset] = useState(0)
   useLayoutEffect(() => {
+    let lastW = 0
     const fit = () => {
       const w = window.innerWidth, h = window.innerHeight
-      if (w <= 520) setScale(w / 402) // telefono: occupa tutta la larghezza
-      else setScale(Math.min(1, (h - 48) / 827))
+      const m = isMobile()
+      setMobile(m)
+      if (m) {
+        // sul telefono ricalcolo solo se cambia la larghezza (rotazione), non quando si apre la tastiera
+        if (w === lastW) return
+        lastW = w
+        const k = Math.min(w / 402, h / (827 - STATUS_H))
+        setScale(k)
+        setOffset((w - 402 * k) / 2)
+      } else {
+        setScale(Math.min(1, (h - 48) / 827))
+        setOffset(0)
+      }
     }
     fit()
     window.addEventListener('resize', fit)
@@ -43,8 +77,10 @@ function Phone() {
   const enterClass = React.useMemo(() => (transition.take() === 'none' ? '' : 'screen-enter'), [current])
   return (
     <ToastContext.Provider value={showToast}>
-      <div className="stage" style={window.innerWidth <= 520 ? { overflowY: 'auto' } : undefined}>
-        <div className="phone" ref={ref} style={{ transform: `scale(${scale})` }}>
+      <div className={`stage ${mobile ? 'is-mobile' : ''}`}>
+        <div className="phone" ref={ref} style={mobile
+          ? { transform: `translate(${offset}px, ${-STATUS_H * scale}px) scale(${scale})` }
+          : { transform: `scale(${scale})` }}>
           {Screen ? <div key={current} className={`screen ${enterClass}`}><Screen /></div> : null}
           {toast && <div className="toast">{toast}</div>}
         </div>
@@ -147,6 +183,7 @@ export default function App() {
       <NavProvider>
         <DemoPanel />
         <Phone />
+        <InstallHint />
       </NavProvider>
     </StoreProvider>
   )
