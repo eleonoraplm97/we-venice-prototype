@@ -1,8 +1,8 @@
-# We Venice — prototipo funzionante
+# We Venice — prototipo
 
 **▶ Prova il prototipo: https://eleonoraplm97.github.io/we-venice-prototype/**
 
-Prototipo navigabile dell'app **We Venice** (tesi di laurea), costruito in React a partire dal file Figma `bozze-venezia` (pagina *PROTOTIPO* e *Design System*).
+Prototipo navigabile dell'app **We Venice** (tesi di laurea magistrale), costruito in React a partire dal file Figma.
 
 - Una schermata per ogni frame Figma, con gli stessi collegamenti del prototipo Figma
 - Flusso: splash (2 s) → log-in → scelta lingua / visitatore / residente
