@@ -15,18 +15,92 @@ const STATUS_H = 44 // altezza della barra di stato disegnata nei frame Figma
 const isMobile = () => window.matchMedia('(max-width: 520px), (pointer: coarse) and (max-width: 1024px)').matches
 const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true
 
-// Suggerimento (solo telefono, nel browser): aggiungere l'app alla schermata Home per usarla a tutto schermo.
+// Android/Chrome: il browser offre l'installazione diretta tramite questo evento (lo catturo il prima possibile).
+let installPrompt = null
+const installListeners = new Set()
+if (typeof window !== 'undefined') {
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installPrompt = e; installListeners.forEach((f) => f()) })
+}
+
+const ShareIcon = () => (
+  <svg width="16" height="20" viewBox="0 0 16 20" fill="none" aria-hidden style={{ verticalAlign: '-3px' }}>
+    <path d="M8 1v12M4 5l4-4 4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M5 8H2.5A1.5 1.5 0 0 0 1 9.5v8A1.5 1.5 0 0 0 2.5 19h11a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 13.5 8H11" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+  </svg>
+)
+const PlusIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden style={{ verticalAlign: '-4px' }}>
+    <rect x="1" y="1" width="16" height="16" rx="4" stroke="currentColor" strokeWidth="1.6" />
+    <path d="M9 5.5v7M5.5 9h7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+  </svg>
+)
+
+// Schermata di benvenuto (solo telefono, nel browser): invita ad aggiungere l'app alla schermata Home
+// per usarla a tutto schermo come un'app vera.
 function InstallHint() {
   const [show, setShow] = useState(() => isMobile() && !isStandalone())
+  const [canPrompt, setCanPrompt] = useState(() => !!installPrompt)
+  const [highlight, setHighlight] = useState(false)
+  useEffect(() => {
+    const f = () => setCanPrompt(true)
+    installListeners.add(f)
+    return () => installListeners.delete(f)
+  }, [])
   if (!show) return null
-  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent)
+
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+
+  const install = async () => {
+    if (installPrompt) {                       // Android / Chrome: installazione diretta
+      installPrompt.prompt()
+      const { outcome } = await installPrompt.userChoice
+      installPrompt = null
+      setCanPrompt(false)
+      if (outcome === 'accepted') setShow(false)
+      return
+    }
+    if (ios && navigator.share) {              // iPhone: apre il menu Condividi, dove c'è "Aggiungi alla schermata Home"
+      try { await navigator.share({ title: 'We Venice', url: window.location.href.split('#')[0] }) } catch { /* chiuso */ }
+      return
+    }
+    setHighlight(true)                         // altri browser: evidenzio i passaggi da fare a mano
+    setTimeout(() => setHighlight(false), 1600)
+  }
+
+  const steps = canPrompt
+    ? [
+        <>Tap <b>Install the app</b> below.</>,
+        <>Confirm with <b>Install</b>.</>,
+        <>Open <b>We Venice</b> from your Home screen.</>,
+      ]
+    : ios
+      ? [
+          <>Tap <b>Add to Home Screen</b> below, or the <b>Share</b> icon <ShareIcon /> in Safari’s bar.</>,
+          <>Scroll the menu and choose <b>Add to Home Screen</b> <PlusIcon />.</>,
+          <>Tap <b>Add</b>, then open <b>We Venice</b> from your Home Screen.</>,
+        ]
+      : [
+          <>Open the browser menu <b>⋮</b> (top right).</>,
+          <>Choose <b>Add to Home screen</b> or <b>Install app</b>.</>,
+          <>Open <b>We Venice</b> from your Home screen.</>,
+        ]
+
   return (
-    <div className="install-hint" role="dialog" aria-label="Install the app">
-      <p><strong>Use We Venice as an app</strong></p>
-      <p>{ios
-        ? <>Tap <b>Share</b> <span aria-hidden>⬆︎</span> then <b>Add to Home Screen</b> to open it full screen, without the browser bars.</>
-        : <>Open the browser menu <span aria-hidden>⋮</span> and choose <b>Add to Home screen</b> (or <b>Install app</b>) to open it full screen.</>}</p>
-      <button className="pill" onClick={() => setShow(false)}>Continue in the browser</button>
+    <div className="install-hint" role="dialog" aria-modal="true" aria-labelledby="install-title">
+      <div className="install-card">
+        <img src={`${import.meta.env.BASE_URL}icons/icon-192.png`} alt="" className="install-icon" />
+        <h2 id="install-title">Use We Venice<br />as a real app</h2>
+        <p className="install-lead">Add it to your Home screen: it opens full screen, without the browser bars — just like an installed app.</p>
+        <ol className={`install-steps ${highlight ? 'is-highlight' : ''}`}>
+          {steps.map((s, i) => <li key={i}><span className="install-num">{i + 1}</span><span>{s}</span></li>)}
+        </ol>
+        <div className="install-actions">
+          <button className="ds-btn-primary t-v" onClick={install}>
+            {canPrompt ? 'Install the app' : ios ? 'Add to Home Screen' : 'Show me how'}
+          </button>
+          <button className="ds-btn-secondary t-v" onClick={() => setShow(false)}>Continue in the browser</button>
+        </div>
+      </div>
     </div>
   )
 }

@@ -75,14 +75,34 @@ html, body { overscroll-behavior: none; }
 
 /* Suggerimento "Aggiungi alla schermata Home" (solo nel browser del telefono) */
 .install-hint {
-  position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 200;
-  background: #fff; color: var(--ink); border-radius: 18px; padding: 16px 18px;
-  box-shadow: 0 10px 40px rgba(5, 29, 33, 0.25); font-size: 14px; font-weight: 300; line-height: 1.4;
-  display: flex; flex-direction: column; gap: 8px; animation: toast-in .3s ease-out;
+  position: fixed; inset: 0; z-index: 200;
+  display: flex; align-items: flex-end; justify-content: center;
+  padding: calc(24px + env(safe-area-inset-top, 0px)) 12px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: rgba(5, 29, 33, 0.45); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+  animation: install-fade .25s ease-out;
 }
-.install-hint strong { font-weight: 600; font-size: 16px; }
-.install-hint b { font-weight: 500; }
-.install-hint .pill { align-self: flex-start; border: 1px solid var(--visitor-line); border-radius: 20px; padding: 6px 12px; font-size: 13px; color: var(--visitor); }
+.install-card {
+  width: 100%; max-width: 440px; max-height: 100%; overflow-y: auto;
+  min-height: min(86vh, 640px);
+  background: #fff; color: var(--ink); border-radius: 28px; padding: 28px 22px 20px;
+  box-shadow: 0 20px 60px rgba(5, 29, 33, 0.3);
+  display: flex; flex-direction: column; gap: 16px;
+  animation: install-up .35s cubic-bezier(.22,.61,.36,1);
+}
+.install-icon { width: 72px; height: 72px; border-radius: 18px; box-shadow: 0 4px 16px rgba(5,29,33,0.15); }
+.install-card h2 { margin: 4px 0 0; font-weight: 600; font-size: 26px; line-height: 1.15; }
+.install-lead { font-weight: 300; font-size: 15px; line-height: 1.45; color: #4b5b5e; }
+.install-steps { list-style: none; margin: 4px 0 0; padding: 14px; display: flex; flex-direction: column; gap: 14px;
+  background: var(--visitor-tint); border-radius: 18px; transition: box-shadow .2s, background .2s; }
+.install-steps.is-highlight { background: rgba(11,105,139,0.18); box-shadow: 0 0 0 2px var(--visitor); }
+.install-steps li { display: flex; gap: 12px; align-items: flex-start; font-weight: 300; font-size: 15px; line-height: 1.4; }
+.install-steps b { font-weight: 500; }
+.install-num { flex: none; width: 26px; height: 26px; border-radius: 13px; background: var(--visitor); color: #fff;
+  display: flex; align-items: center; justify-content: center; font-weight: 500; font-size: 13px; }
+.install-actions { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
+.install-actions button { width: 100%; }
+@keyframes install-fade { from { opacity: 0; } }
+@keyframes install-up { from { transform: translateY(40px); opacity: 0; } }
 
 /* ---------- Pannello demo (solo desktop) ---------- */
 .demo-panel {
