@@ -22,11 +22,15 @@
 /* password: puntini a 33px / interlinea 16px come nel design */
 .ds-field.acc-field[type='password'] { height: 50px; font-size: 33px; line-height: 16px; letter-spacing: 1px; }
 .ds-field.acc-field[type='password']::placeholder { color: rgba(5, 29, 33, 0.35); }
+/* i puntini della password digitata: i telefoni li disegnano molto più grandi del carattere del design,
+   quindi il testo digitato usa una dimensione normale (il segnaposto resta come nel design) */
+.ds-field.acc-field[type='password']:not(:placeholder-shown) { font-family: Verdana, system-ui, sans-serif; font-size: 16px; letter-spacing: 2px; }
 
 /* variante residenti: sfondo crema rgba(248,207,170,0.15), testo 13/16 */
 .ds-field.acc-field.t-r { height: 50px; font-size: 13px; line-height: 16px; letter-spacing: 0; }
 .ds-field.acc-field.t-r:not(.is-error) { background: rgba(248, 207, 170, 0.15); }
 .ds-field.acc-field.t-r[type='password'] { font-size: 33px; letter-spacing: 1px; }
+.ds-field.acc-field.t-r[type='password']:not(:placeholder-shown) { font-family: Verdana, system-ui, sans-serif; font-size: 16px; letter-spacing: 2px; }
 
 /* select "Type of visit" con freccia del design */
 .acc-select-wrap { position: relative; width: 100%; }
