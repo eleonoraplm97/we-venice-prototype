@@ -73,7 +73,7 @@
 @keyframes vm-map-down { from { opacity: 0; transform: translateY(-60px); } to { opacity: 1; transform: none; } }
 
 /* Pannelli dal basso: l'intestazione resta fissa in alto mentre il contenuto scorre (non viene più tagliata) */
-.vm-sheet-scroller > div:last-child > :first-child {
+.vm-sheet-inner > div > :first-child {
   position: sticky; top: 0; z-index: 3;
   margin: -12px -20px 0; padding: 12px 20px 8px;
   background: #fff; border-radius: 32px 32px 0 0;

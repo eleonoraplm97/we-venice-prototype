@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useLayoutEffect, useRef, useState } from 'react'
 import { useNav } from '../lib/nav.jsx'
 import { a } from '../lib/asset.js'
 import './VisMappa.css'
@@ -76,16 +76,92 @@ export function PannableMap({ nodeId, src, w, h, x0, y0, viewH = 827, bg, onBack
   )
 }
 
-// ---------- Pannello dal basso che scorre (struttura "Frame 212"/"Frame 181" di Figma) ----------
-// Contenitore con overflow verticale (top/height = frame di scroll in Figma); il pannello parte `offset` px più in basso
-// e, scorrendo, sale fino a mostrare tutto il contenuto. L'area trasparente sopra il pannello lascia passare i tocchi alla mappa.
+// ---------- Pannello dal basso (struttura "Frame 212"/"Frame 181" di Figma) ----------
+// Il pannello parte `offset` px più in basso e si trascina verso l'alto con dito, mouse o rotellina;
+// quando è tutto aperto il suo contenuto scorre all'interno (l'intestazione resta fissa).
+// Il trascinamento è gestito in JavaScript (non con lo scroll nativo del browser), così funziona
+// allo stesso modo su tutti i telefoni. L'area sopra il pannello lascia passare i tocchi alla mappa.
 export function BottomSheetScroller({ nodeId, top, height, offset = 0, zIndex = 5, className = '', style, children }) {
+  const [y, setY] = useState(offset)           // spostamento verso il basso del pannello (minY = tutto aperto)
+  const [anim, setAnim] = useState(false)
+  const box = useRef(null)
+  const inner = useRef(null)
+  const drag = useRef(null)
+  // il pannello sale solo finché il suo fondo arriva in fondo al contenitore: niente vuoti sotto
+  const [minY, setMinY] = useState(0)
+  useLayoutEffect(() => {
+    const el = inner.current?.firstElementChild
+    if (!el) return
+    const measure = () => setMinY(Math.min(Math.max(height - el.offsetHeight, 0), offset))
+    measure()
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null
+    ro?.observe(el)
+    return () => ro?.disconnect()
+  }, [height, offset])
+  const clamp = (v) => Math.min(Math.max(v, minY), offset)
+  const scale = () => (box.current ? box.current.getBoundingClientRect().height / height : 1) || 1
+
+  const onPointerDown = (e) => {
+    if (offset === 0 || (e.pointerType === 'mouse' && e.button !== 0)) return
+    drag.current = { id: e.pointerId, sy: e.clientY, y0: y, k: scale(), moved: false, last: e.clientY, t: e.timeStamp, v: 0 }
+  }
+  const onPointerMove = (e) => {
+    const d = drag.current
+    if (!d || d.id !== e.pointerId) return
+    const dy = (e.clientY - d.sy) / d.k
+    const sc = inner.current ? inner.current.scrollTop : 0
+    // a pannello aperto il gesto scorre il contenuto, salvo tirare giù quando il contenuto è già in cima
+    if (d.y0 <= minY && !d.moved && (dy < 0 || sc > 0)) { drag.current = null; return }
+    if (!d.moved) {
+      if (Math.abs(dy) < 4) return
+      d.moved = true
+      setAnim(false)
+      try { e.currentTarget.setPointerCapture(e.pointerId) } catch { /* ignora */ }
+    }
+    d.v = (e.clientY - d.last) / Math.max(1, e.timeStamp - d.t)
+    d.last = e.clientY; d.t = e.timeStamp
+    setY(clamp(d.y0 + dy))
+  }
+  const onPointerUp = (e) => {
+    const d = drag.current
+    drag.current = null
+    if (!d || !d.moved) return
+    // aggancio: in base alla direzione dell'ultimo movimento (o a metà corsa)
+    setAnim(true)
+    setY((cur) => (Math.abs(d.v) > 0.2 ? (d.v < 0 ? minY : offset) : (cur < (minY + offset) / 2 ? minY : offset)))
+    const el = inner.current
+    const stop = (ev) => { ev.stopPropagation(); ev.preventDefault() }
+    el?.addEventListener('click', stop, { capture: true, once: true }) // niente click a fine trascinamento
+    setTimeout(() => el?.removeEventListener('click', stop, { capture: true }), 50)
+  }
+  const onWheel = (e) => {
+    if (offset === 0) return
+    const sc = inner.current ? inner.current.scrollTop : 0
+    if ((e.deltaY > 0 && y > minY) || (e.deltaY < 0 && y < offset && sc <= 0)) {
+      setAnim(false)
+      setY((cur) => clamp(cur - e.deltaY))
+    }
+  }
+
+  const open = y <= minY
   return (
-    <div data-node-id={nodeId} className={`scroll-y vm-sheet-scroller ${className}`} style={{
-      position: 'absolute', left: 6, top, width: 390, height, zIndex, pointerEvents: 'none', ...style,
+    <div ref={box} data-node-id={nodeId} className={`vm-sheet-scroller ${className}`} style={{
+      position: 'absolute', left: 6, top, width: 390, height, zIndex, pointerEvents: 'none', overflow: 'hidden', ...style,
     }}>
-      {offset > 0 && <div style={{ height: offset }} />}
-      {children}
+      <div
+        ref={inner}
+        className="vm-sheet-inner scroll-y"
+        onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}
+        onWheel={onWheel}
+        style={{
+          pointerEvents: 'auto', height: height - y, marginTop: y,
+          overflowY: open || offset === 0 ? 'auto' : 'hidden',
+          touchAction: open || offset === 0 ? 'pan-y' : 'none',
+          transition: anim ? 'margin-top .3s cubic-bezier(.22,.61,.36,1), height .3s cubic-bezier(.22,.61,.36,1)' : 'none',
+          overscrollBehavior: 'contain',
+        }}>
+        {children}
+      </div>
     </div>
   )
 }
