@@ -31,19 +31,16 @@ export default function VisitatoriRegistrazione() {
 
   const submit = (ev) => {
     ev.preventDefault()
-    const e = {}
-    if (!form.name.trim()) e.name = 'Enter your name'
-    if (!form.city.trim()) e.city = 'Enter your city'
-    if (!form.country.trim()) e.country = 'Enter your country'
-    setErrors(e)
-    if (Object.keys(e).length) return
+    // Prototipo: si entra anche con campi vuoti; in quel caso si usano i dati di esempio del design
+    setErrors({})
+    const name = form.name.trim() || 'Destiny'
     login('visitor', {
-      name: form.name.trim(),
+      name,
       email: state.pendingEmail || 'destiny97053@gmail.com',
       method: 'email',
-      city: form.city.trim(), country: form.country.trim(), visitType: form.visit,
+      city: form.city.trim() || 'Santa Clara', country: form.country.trim() || 'California • USA', visitType: form.visit,
     })
-    toast(`Welcome, ${form.name.trim()}!`)
+    toast(`Welcome, ${name}!`)
     go('609:2391')
   }
 

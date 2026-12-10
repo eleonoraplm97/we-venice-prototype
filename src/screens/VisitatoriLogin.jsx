@@ -33,11 +33,10 @@ export default function VisitatoriLogin() {
 
   const submit = (ev) => {
     ev.preventDefault()
-    const e = validate()
-    setErrors(e)
-    if (Object.keys(e).length) return
+    // Prototipo: si entra anche con credenziali vuote o non valide (nessun controllo bloccante)
+    setErrors({})
     // Come nel prototipo: l'email non ha ancora un account → schermata "Create an account"
-    set({ pendingEmail: email.trim() })
+    set({ pendingEmail: email.trim() || 'destiny97053@gmail.com' })
     go('609:1189')
   }
 

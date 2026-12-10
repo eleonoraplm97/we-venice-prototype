@@ -29,14 +29,9 @@ export default function ResidentiLogin() {
 
   const submit = (ev) => {
     ev.preventDefault()
-    const e = {}
-    if (!email.trim()) e.email = 'Enter your email'
-    else if (!isEmail(email)) e.email = 'Invalid email address'
-    if (!password) e.password = 'Enter your password'
-    else if (password.length < 6) e.password = 'At least 6 characters'
-    setErrors(e)
-    if (Object.keys(e).length) return
-    login('resident', { name: RESIDENT.name, email: email.trim(), method: 'email' })
+    // Prototipo: si entra anche con credenziali vuote o non valide (nessun controllo bloccante)
+    setErrors({})
+    login('resident', { name: RESIDENT.name, email: email.trim() || RESIDENT.email, method: 'email' })
     go('609:1511')
   }
 
