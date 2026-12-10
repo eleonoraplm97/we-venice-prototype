@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react'
+import React from 'react'
+import { useAudio, fmtTime } from '../lib/audio.js'
 import StatusBar from '../components/StatusBar.jsx'
 import { useNav } from '../lib/nav.jsx'
 import { a } from '../lib/asset.js'
@@ -15,30 +16,18 @@ export const group = 'Visitatori'
 //  qui il contenitore arriva fino in fondo allo schermo (non ritaglia sopra la tab bar) mantenendo lo stesso scorrimento (~98 px).
 // Aggiunti (non collegati in Figma):
 //  - bivio (609:5392) → 609:3716 (percorsi alternativi)
-//  - player audio simulato: pausa/play, avanzamento che scorre, tocco sulla barra per spostarsi
-const TOTAL = 197 // 3:17
-const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
+//  - lettore audio vero (audio del contenuto, 1:16): pausa/play, avanzamento, tocco sulla barra per spostarsi
+const fmt = fmtTime
 const TRACK_L = 91, TRACK_W = 190
 
 export default function VisitatoriMappaPopupAudio() {
   const { go } = useNav()
-  const [t, setT] = useState(48)
-  const [playing, setPlaying] = useState(true)
-
-  useEffect(() => {
-    if (!playing) return undefined
-    const iv = setInterval(() => setT((x) => {
-      if (x + 1 >= TOTAL) { setPlaying(false); return TOTAL }
-      return x + 1
-    }), 1000)
-    return () => clearInterval(iv)
-  }, [playing])
-
-  const played = (TRACK_W * t) / TOTAL
+  const audio = useAudio()
+  const { t, playing } = audio
+  const played = TRACK_W * audio.progress
   const seek = (e) => {
     const r = e.currentTarget.getBoundingClientRect()
-    const k = Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1)
-    setT(Math.round(k * TOTAL))
+    audio.seek((e.clientX - r.left) / r.width)
   }
 
   return (
@@ -60,7 +49,7 @@ export default function VisitatoriMappaPopupAudio() {
           <p data-node-id="609:5407" style={{ position: 'absolute', left: 20, top: 17.35, width: 209, fontWeight: 300, fontSize: 12, lineHeight: 1.2, color: '#051d21' }}>
             The Toletta Witch’s Alarm Clock
           </p>
-          <button className="tap" aria-label={playing ? 'Pause' : 'Play'} onClick={() => { if (t >= TOTAL) setT(0); setPlaying((p) => !p) }}
+          <button className="tap" aria-label={playing ? 'Pause' : 'Play'} onClick={audio.toggle}
             style={{ position: 'absolute', left: 14, top: 35.29, width: 23, height: 25 }}>
             {playing ? (
               <>
@@ -74,14 +63,14 @@ export default function VisitatoriMappaPopupAudio() {
           <p data-node-id="609:5400" style={{ position: 'absolute', left: 60.5, top: 39.79, transform: 'translateX(-50%)', fontWeight: 300, fontSize: 14, lineHeight: 1.3, letterSpacing: 0.2, color: '#051d21', whiteSpace: 'nowrap' }}>
             {fmt(t)}
           </p>
-          <div role="slider" aria-label="Playback position" aria-valuemin={0} aria-valuemax={TOTAL} aria-valuenow={t} onClick={seek}
+          <div role="slider" aria-label="Playback position" aria-valuemin={0} aria-valuemax={audio.total} aria-valuenow={t} onClick={seek}
             style={{ position: 'absolute', left: TRACK_L, top: 39.29, width: TRACK_W, height: 17, cursor: 'pointer' }}>
             <div style={{ position: 'absolute', left: 0, top: 6, width: TRACK_W, height: 5, borderRadius: 2.5, background: '#fff' }} />
             <div style={{ position: 'absolute', left: 0, top: 6, width: played, height: 5, borderRadius: 2.5, background: '#0b698b', transition: 'width .3s linear' }} />
             <img alt="" src={a('bc97a.svg')} style={{ position: 'absolute', left: played - 4.5, top: 4, width: 9, height: 9, transition: 'left .3s linear' }} />
           </div>
           <p data-node-id="609:5401" style={{ position: 'absolute', left: 308, top: 47.79, transform: 'translate(-50%, -50%)', fontWeight: 300, fontSize: 12, lineHeight: 1.2, opacity: 0.7, color: '#051d21', whiteSpace: 'nowrap' }}>
-            3:17
+            {fmt(audio.total)}
           </p>
         </div>
       </div>

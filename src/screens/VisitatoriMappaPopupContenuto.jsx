@@ -4,6 +4,7 @@ import { useNav } from '../lib/nav.jsx'
 import { useStore } from '../lib/store.jsx'
 import { useToast } from '../lib/toast.js'
 import { a } from '../lib/asset.js'
+import { startAudio } from '../lib/audio.js'
 import { VisitorTabBar, DirectionBanner, sheetStyle, BottomSheetScroller, mapFlow } from './VisMappaShared.jsx'
 
 export const id = '609:4662'
@@ -90,14 +91,14 @@ export default function VisitatoriMappaPopupContenuto() {
               <img alt="" src={a('9f172.svg')} style={{ width: 17, height: 16.235 }} />
               <span style={{ fontWeight: 400, fontSize: 16, lineHeight: '22.5px', color: '#0b698b' }}>Read</span>
             </button>
-            <button className="ds-btn-primary t-v" data-node-id="609:5008" onClick={() => go('609:5058')} style={{
+            <button className="ds-btn-primary t-v" data-node-id="609:5008" onClick={() => { startAudio(); go('609:5058') }} style={{
               width: 218, height: 55, borderRadius: 16, gap: 10, padding: '7px 0', flex: 'none',
               filter: 'drop-shadow(0px 4px 10px rgba(11,105,139,0.3))',
             }}>
               <img alt="" src={a('2486e.svg')} style={{ width: 10, height: 12 }} />
               <span style={{ display: 'flex', gap: 5, alignItems: 'center', color: '#fff', whiteSpace: 'nowrap' }}>
                 <span style={{ fontWeight: 600, fontSize: 16, lineHeight: '22.5px' }}>Listen now</span>
-                <span style={{ fontWeight: 300, fontSize: 12, lineHeight: '20.5px', opacity: 0.6 }}>3:17 min</span>
+                <span style={{ fontWeight: 300, fontSize: 12, lineHeight: '20.5px', opacity: 0.6 }}>1:16 min</span>
               </span>
             </button>
           </div>

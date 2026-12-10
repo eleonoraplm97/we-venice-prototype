@@ -4,6 +4,7 @@ import { useNav } from '../lib/nav.jsx'
 import { useStore } from '../lib/store.jsx'
 import { useToast } from '../lib/toast.js'
 import { a } from '../lib/asset.js'
+import { useAudio, fmtTime, startAudio, stopAudio } from '../lib/audio.js'
 import VisFavTabBar from './_VisFavTabBar.jsx'
 import { useSeededFavorites } from './_VisFavData.jsx'
 
@@ -11,8 +12,7 @@ import { useSeededFavorites } from './_VisFavData.jsx'
 // `playing`: false = bottone "Listen now", true = lettore audio in riproduzione (avanza davvero).
 // `onListen`, `onClose`, `onPause`: azioni di navigazione definite dalla schermata.
 const CONTENT_ID = 'content-toletta-witch'
-const TOTAL = 197 // 3:17
-const fmt = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
+const fmt = fmtTime
 
 const BODY = [
   'Pause for a moment. Look up at the wall of the building in front of you. See that little metal alarm clock, just below the eaves? It isn’t there by chance. You’re looking at the famous “Witch’s Alarm Clock”.',
@@ -32,16 +32,13 @@ const PHOTOS = [
 ]
 
 function AudioPlayer({ onPause }) {
-  const [sec, setSec] = useState(48)
-  useEffect(() => {
-    const t = setInterval(() => setSec((s) => (s < TOTAL ? s + 1 : s)), 1000)
-    return () => clearInterval(t)
-  }, [])
-  const played = (190 * sec) / TOTAL
+  // riproduce davvero l'audio del contenuto; a fine audio torna alla versione con "Listen now"
+  const audio = useAudio({ onEnd: onPause })
+  const sec = audio.t
+  const played = 190 * audio.progress
   const seek = (e) => {
     const r = e.currentTarget.getBoundingClientRect()
-    const k = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width))
-    setSec(Math.round(k * TOTAL))
+    audio.seek((e.clientX - r.left) / r.width)
   }
   return (
     <div style={{ display: 'flex', alignItems: 'center', width: 347, flex: 'none' }}>
@@ -53,9 +50,9 @@ function AudioPlayer({ onPause }) {
         <p style={{
           position: 'absolute', left: 308, top: 27.5, transform: 'translate(-50%, -50%)', fontWeight: 300, fontSize: 12, lineHeight: 1.2,
           opacity: 0.7, color: '#051d21', whiteSpace: 'nowrap',
-        }}>{fmt(TOTAL)}</p>
+        }}>{fmt(audio.total)}</p>
         {/* pausa — aggiunto: non collegato in Figma (torna alla versione con "Listen now") */}
-        <button className="tap" aria-label="Pause" onClick={onPause} style={{ position: 'absolute', left: 12, top: 13, width: 27, height: 29 }}>
+        <button className="tap" aria-label="Pause" onClick={() => { stopAudio(); onPause() }} style={{ position: 'absolute', left: 12, top: 13, width: 27, height: 29 }}>
           <span style={{ position: 'absolute', left: 8, top: 8, width: 4, height: 13, borderRadius: 1, background: '#0b698b' }} />
           <span style={{ position: 'absolute', left: 15, top: 8, width: 4, height: 13, borderRadius: 1, background: '#0b698b' }} />
         </button>
@@ -90,7 +87,7 @@ export default function VisContent({ nodeId, playing = false, onListen, onClose,
 
         <div style={{ marginTop: 24, display: 'flex', flexDirection: 'column', gap: 20, alignItems: 'flex-start' }}>
           {playing ? <AudioPlayer onPause={onListen.pause} /> : (
-            <button className="tap" onClick={onListen.play} style={{
+            <button className="tap" onClick={() => { startAudio(); onListen.play() }} style={{
               width: 352, height: 55, flex: 'none', borderRadius: 16, background: '#0b698b', padding: '7px 78px',
               filter: 'drop-shadow(0px 4px 10px rgba(11,105,139,0.3))',
               display: 'flex', gap: 10, alignItems: 'center', justifyContent: 'center',
@@ -98,7 +95,7 @@ export default function VisContent({ nodeId, playing = false, onListen, onClose,
               <img alt="" src={a('2486e.svg')} style={{ width: 10, height: 12 }} />
               <span style={{ display: 'flex', gap: 5, alignItems: 'center', color: '#fff', whiteSpace: 'nowrap' }}>
                 <span style={{ fontWeight: 600, fontSize: 16, lineHeight: '22.5px' }}>Listen now</span>
-                <span style={{ fontWeight: 300, fontSize: 12, lineHeight: '20.5px', opacity: 0.6 }}>3:17 min</span>
+                <span style={{ fontWeight: 300, fontSize: 12, lineHeight: '20.5px', opacity: 0.6 }}>1:16 min</span>
               </span>
             </button>
           )}
