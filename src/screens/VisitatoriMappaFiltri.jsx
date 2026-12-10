@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useRef, useState } from 'react'
 import StatusBar from '../components/StatusBar.jsx'
 import { useNav } from '../lib/nav.jsx'
 import { useStore } from '../lib/store.jsx'
@@ -33,6 +33,43 @@ const CATS = [
   { key: 'services', node: '609:3336', title: 'Useful services', sub: 'Public toilets, supermarkets, pharmacies ...', subSize: 10.3,
     icon: 'b1402.svg', g: { left: 10.998, top: 11.998, width: 22, height: 20 } },
 ]
+
+// Cursore del raggio (stile del Design System): gestito con il dito/mouse in JavaScript,
+// così scorre fluido anche sul telefono (il cursore nativo dentro un pannello che scorre andava a scatti).
+const R_MIN = 100, R_MAX = 1000
+function RadiusSlider({ value, onChange }) {
+  const track = useRef(null)
+  const [drag, setDrag] = useState(false)
+  const [live, setLive] = useState(value) // posizione continua durante il trascinamento
+  const pos = drag ? live : value
+  const p = (pos - R_MIN) / (R_MAX - R_MIN)
+  const fromEvent = (e) => {
+    const r = track.current.getBoundingClientRect()
+    const k = Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1)
+    return R_MIN + k * (R_MAX - R_MIN)
+  }
+  const set = (v) => { setLive(v); onChange(Math.round(v / 10) * 10) }
+  return (
+    <div ref={track} role="slider" tabIndex={0} aria-label="Exploration radius" data-node-id="609:3352"
+      aria-valuemin={R_MIN} aria-valuemax={R_MAX} aria-valuenow={value}
+      onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); setDrag(true); set(fromEvent(e)) }}
+      onPointerMove={(e) => { if (drag) set(fromEvent(e)) }}
+      onPointerUp={() => setDrag(false)} onPointerCancel={() => setDrag(false)}
+      onKeyDown={(e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowUp') onChange(Math.min(R_MAX, value + 50))
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') onChange(Math.max(R_MIN, value - 50))
+      }}
+      style={{ position: 'relative', flex: '239.38 0 0', minWidth: 1, height: 32, margin: '-8px 0', cursor: 'pointer', touchAction: 'none', outline: 'none' }}>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 15, height: 2, borderRadius: 2, background: '#e6e6e6' }} />
+      <div style={{ position: 'absolute', left: 0, width: `${p * 100}%`, top: 15, height: 2, borderRadius: 2, background: 'var(--visitor)' }} />
+      <div style={{
+        position: 'absolute', left: `${p * 100}%`, top: 16, width: drag ? 14 : 10, height: drag ? 14 : 10, borderRadius: '50%',
+        background: 'var(--visitor)', transform: 'translate(-50%, -50%)', transition: 'width .1s, height .1s',
+        boxShadow: drag ? '0 0 0 6px rgba(11,105,139,0.15)' : 'none',
+      }} />
+    </div>
+  )
+}
 
 export default function VisitatoriMappaFiltri() {
   const { go, back } = useNav()
@@ -112,10 +149,7 @@ export default function VisitatoriMappaFiltri() {
                 Exploration radius (100–1000 <span style={{ fontWeight: 300, fontSize: 12 }}>m)</span>
               </p>
               <div style={{ paddingTop: 8, display: 'flex', gap: 12, alignItems: 'center', width: 315.367 }}>
-                <input type="range" className="ds-slider" data-node-id="609:3352" aria-label="Exploration radius"
-                  min={100} max={1000} step={50} value={distance}
-                  onChange={(e) => setDistance(Number(e.target.value))}
-                  style={{ flex: '239.38 0 0', minWidth: 1, height: 15.995, '--p': `${((distance - 100) / 900) * 100}%` }} />
+                <RadiusSlider value={distance} onChange={setDistance} />
                 <p data-node-id="609:3357" style={{ width: 63.991, flex: 'none', textAlign: 'right', fontWeight: 500, fontSize: 16, lineHeight: 1.4, letterSpacing: 0.2, color: '#0b698b', whiteSpace: 'nowrap' }}>
                   {distance} m
                 </p>
